@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10-sinf Fizika · II chorak · Dars ishlanmalar indeksi</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--card:#f3f5f9;--ac:#1d6fe0;--mu:#5a6270;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--fg:#eceff4;--card:#1f242c;--ac:#6aa5ff;--mu:#9aa3b2}}
+:root[data-theme="dark"]{--bg:#14171c;--fg:#eceff4;--card:#1f242c;--ac:#6aa5ff;--mu:#9aa3b2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:16px;max-width:760px;margin-inline:auto}
+h1{font-size:1.3rem;margin:.2em 0}h2{font-size:1.05rem;margin:1.4em 0 .4em;color:var(--ac)}
+.mu{color:var(--mu);font-size:.9rem}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--mu);background:var(--bg);color:var(--fg);font:inherit;box-sizing:border-box}
+.f{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.f button{padding:6px 12px;border-radius:999px;border:1px solid var(--mu);background:var(--bg);color:var(--fg);font:inherit;font-size:.9rem}
+.f button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+a.c{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0}
+a.c b{display:block}
+.t{display:inline-block;font-size:.75rem;border-radius:6px;padding:1px 7px;margin-top:4px;background:var(--ac);color:#fff}
+.t.lab{background:#2e8b57}.t.mas{background:#8e6bbf}.t.ned{background:#c0392b}
+.n{color:var(--mu);font-size:.85rem}
+</style></head><body>
+<p class="mu">10-sinf · Fizika · II chorak</p>
+<h1>Dars ishlanmalar indeksi (19–32-darslar)</h1>
+<p class="mu">Har bir dars: maqsad, 45 daqiqalik reja, o‘tgan dars savollari, mavzu bayoni, jadvallar, simulyatsiya, test va uyga vazifa. Dars nomini bossangiz, ishlanma ochiladi.</p>
+<input id="q" type="search" placeholder="Qidirish: mavzu yoki dars raqami">
+<div class="f" id="f"></div>
+<div id="list"></div>
+<p class="mu" id="cnt"></p>
+<script>
+var L=[
+["Mexanik tebranishlar",[
+[19,"Prujinali va matematik mayatniklar","d","https://claude.ai/artifact/PFg8YxV2mG4XWWR1KC9bH2"],
+[20,"Laboratoriya ishi: Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash (3-BSB, 20 ball)","l","https://claude.ai/artifact/4awkRyvrvtcgeNQqyJgpRb"]]],
+["Mexanik to‘lqinlar va tovush",[
+[21,"Mexanik to‘lqinlar","d","https://claude.ai/artifact/69Ta8W5ogvWiKoLTZ9GDy8"],
+[22,"Tovush to‘lqinlari","d","https://claude.ai/artifact/ChvNpjSaFwvdbsJSFG9MSw"],
+[23,"Masalalar yechish (tebranish, to‘lqin, tovush)","m","https://claude.ai/artifact/XeDa4ipJJEjQaW6aTV3A3B"]]],
+["Suyuqlik va gazlar harakati",[
+[24,"Suyuqlik va gazlar harakati","d","https://claude.ai/artifact/RQdMApYR9waxjEwZW5WUCh"],
+[25,"Harakatlanayotgan gaz va suyuqlik bosimining tezlikka bog‘liqligidan texnikada foydalanish","d","https://claude.ai/artifact/3bGAHMBanQWRmS9GDGWDAG"],
+[26,"Masalalar yechish (suyuqlik va gazlar harakati)","m","https://claude.ai/artifact/7dxgDFxtwRPZ3Gp4bNMjDm"],
+[27,"4-BSB (30 ball)","n","https://claude.ai/artifact/QgY2nuCqYJ1DZCEGEkcpTH"]]],
+["Elektr maydon",[
+[28,"Elektr maydon kuchlanganligining superpozitsiya prinsipi","d","https://claude.ai/artifact/716M6THRbe8YmGSivhH4BV"],
+[29,"Zaryadlangan sharning elektr maydoni","d","https://claude.ai/artifact/DyGQZaGd6W8Gu99Jbm8oQa"],
+[30,"Masalalar yechish (elektr maydon kuchlanganligi)","m","https://claude.ai/artifact/NUqpTegHt9rMzAvyYUVSnn"],
+[31,"2-ChSB (40 ball)","n","https://claude.ai/artifact/JoPT4CwiKqvVQTZknPG7cm"],
+[32,"Elektrostatik maydonda nuqtaviy zaryadni ko‘chirishda bajarilgan ish","d","https://claude.ai/artifact/R8X5CXpZffX6UWcmZ2WxSe"]]]];
+var TY={d:["Dars","t"],l:["Laboratoriya","t lab"],m:["Masalalar","t mas"],n:["Nazorat","t ned"]},cur="",qs="";
+var F=[["","Hammasi"],["d","Dars"],["l","Laboratoriya"],["m","Masalalar"],["n","Nazorat"]];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function fb(){var h="";F.forEach(function(x){h+='<button data-k="'+x[0]+'"'+(cur===x[0]?' class="on"':"")+'>'+x[1]+'</button>'});document.getElementById("f").innerHTML=h;
+document.querySelectorAll("#f button").forEach(function(b){b.onclick=function(){cur=b.getAttribute("data-k");fb();rn()}})}
+function rn(){var h="",n=0;L.forEach(function(s){var r="";s[1].forEach(function(x){var m=(!cur||x[2]===cur)&&(!qs||(x[0]+" "+x[1]+" "+s[0]).toLowerCase().indexOf(qs)>=0);if(m){n++;r+='<a class="c" href="'+x[3]+'" target="_blank" rel="noopener"><span class="n">'+x[0]+'-dars</span><b>'+esc(x[1])+'</b><span class="'+TY[x[2]][1]+'">'+TY[x[2]][0]+'</span></a>'}});if(r)h+="<h2>"+s[0]+"</h2>"+r});
+document.getElementById("list").innerHTML=h||'<p class="mu">Hech narsa topilmadi.</p>';document.getElementById("cnt").textContent="Ko‘rsatilgan: "+n+" ta dars (jami 14 ta)."}
+document.getElementById("q").oninput=function(){qs=this.value.trim().toLowerCase();rn()};
+fb();rn();
+</script></body></html>
